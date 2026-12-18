@@ -1,6 +1,6 @@
 import random
 
-#wszystkie rzeczy mogą być zmienione
+
 # ============================================================
 # SPIS TREŚCI
 # 1. USTAWIENIA GRY — linie 54–96
@@ -11,39 +11,39 @@ import random
 # 2. FUNKCJE POMOCNICZE — linie 99–110
 #    - pobierz_liczbe() (99): sprawdza poprawność liczby wpisanej przez gracza
 #
-# 3. KONFIGURACJA GRY I POSTACI — linie 115–147
-#    - Pobranie dodatkowego zdrowia, imienia i poziomu trudności
-#    - Ustawienie trybu nieskończonego, licznika bossów i zdrowia postaci
+# 3. KONFIGURACJA GRY I POSTACI — linie 115–144
+#    - Pobranie imienia postaci i poziomu trudności
+#    - Ustawienie trybu nieskończonego, licznika bossów i bazowego zdrowia
 #    - Inicjalizacja piętra, pokoju, złota, broni i zbroi
 #
-# 4. KATALOG PRZEDMIOTÓW I EKWIPUNEK — linie 150–267
-#    - PRZEDMIOTY (150): nazwy, typy, efekty, rzadkość i ceny
-#    - ekwipunek (170): liczba posiadanych sztuk każdego przedmiotu
-#    - pokaz_ekwipunek() (172): wyświetla złoto, wyposażenie i przedmioty
-#    - uzyj_przedmiotu() (187): używa przedmiotów lub zakłada broń i zbroję
+# 4. KATALOG PRZEDMIOTÓW I EKWIPUNEK — linie 147–264
+#    - PRZEDMIOTY (147): nazwy, typy, efekty, rzadkość i ceny
+#    - ekwipunek (167): liczba posiadanych sztuk każdego przedmiotu
+#    - pokaz_ekwipunek() (169): wyświetla złoto, wyposażenie i przedmioty
+#    - uzyj_przedmiotu() (184): używa przedmiotów lub zakłada broń i zbroję
 #
-# 5. ZDOBYWANIE ŁUPÓW I NAGRÓD — linie 268–303
-#    - znajdz_przedmiot() (268): losuje przedmiot i przyznaje złoto
-#    - nagroda_za_walke() (295): przyznaje złoto i może dodać przedmiot
+# 5. ZDOBYWANIE ŁUPÓW I NAGRÓD — linie 265–300
+#    - znajdz_przedmiot() (265): losuje przedmiot i przyznaje złoto
+#    - nagroda_za_walke() (292): przyznaje złoto i może dodać przedmiot
 #
-# 6. SKLEP — linie 304–331
-#    - sklep() (304): losuje cztery towary i obsługuje zakupy
+# 6. SKLEP — linie 301–328
+#    - sklep() (301): losuje cztery towary i obsługuje zakupy
 #
-# 7. WALKA — linie 337–418
-#    - walka() (337): tury, ucieczka, atak, krytyki, obrona i nagrody
-#    - rozpocznij_walke_z() (412): losuje statystyki zwykłego przeciwnika
+# 7. WALKA — linie 334–415
+#    - walka() (334): tury, ucieczka, atak, krytyki, obrona i nagrody
+#    - rozpocznij_walke_z() (409): losuje statystyki zwykłego przeciwnika
 #
-# 8. EKSPLORACJA LOCHÓW — linie 424–555
+# 8. EKSPLORACJA LOCHÓW — linie 421–552
 #    - Główna pętla gry: status postaci i wybór akcji
 #    - Losowanie sklepu, przeciwnika, apteczki, skarbu albo pustego pokoju
 #    - Losowe schody na kolejne piętro; wymuszone w ostatnim pokoju
 #
-# 9. WALKI Z BOSSEM I TRYB NIESKOŃCZONY — linie 482–555
-#    - Sprawdzenie, czy na danym piętrze ma pojawić się boss (483)
+# 9. WALKI Z BOSSEM I TRYB NIESKOŃCZONY — linie 479–552
+#    - Sprawdzenie, czy na danym piętrze ma pojawić się boss (480)
 #    - Skalowanie zdrowia i ataku kolejnych bossów
 #    - Po pokonaniu bossa w trybie nieskończonym przejście na następne piętro
 #
-# 10. ZAKOŃCZENIE GRY — linie 558–560
+# 10. ZAKOŃCZENIE GRY — linie 555–557
 #    - Komunikat końca gry po przegranej
 #    - Komunikat zwycięstwa po pokonaniu końcowego bossa jest w sekcji walki z bossem
 # ============================================================
@@ -78,9 +78,9 @@ USTAWIENIA = {
 }
 
 TRUDNOSCI = {
-    1: {"nazwa": "ŁATWY", "bazowe_zdrowie": 15, "liczba_pieter": 4},
-    2: {"nazwa": "NORMALNY", "bazowe_zdrowie": 10, "liczba_pieter": 7},
-    3: {"nazwa": "TRUDNY", "bazowe_zdrowie": 7, "liczba_pieter": 10},
+    1: {"nazwa": "ŁATWY", "bazowe_zdrowie": 18, "liczba_pieter": 4},
+    2: {"nazwa": "NORMALNY", "bazowe_zdrowie": 13, "liczba_pieter": 7},
+    3: {"nazwa": "TRUDNY", "bazowe_zdrowie": 10, "liczba_pieter": 10},
     4: {"nazwa": "NIESKOŃCZONY", "bazowe_zdrowie": 10, "liczba_pieter": None},
 }
 
@@ -112,9 +112,6 @@ def pobierz_liczbe(tekst, minimum, maksimum):
 # KONFIGURACJA GRY
 # =========================
 
-dodatkowe_zdrowie = pobierz_liczbe(
-    "Ile chcesz dodać życia postaci? (limit +5): ", 0, 5
-)
 imie_postaci = input("Podaj imię postaci: ").strip() or "Podróżnik"
 
 print("\nWYBIERZ TRUDNOŚĆ")
@@ -130,7 +127,7 @@ ustawienia_trudnosci = TRUDNOSCI[trudnosc]
 bazowe_zdrowie = ustawienia_trudnosci["bazowe_zdrowie"]
 liczba_pieter = ustawienia_trudnosci["liczba_pieter"]
 
-max_zdrowie = bazowe_zdrowie + dodatkowe_zdrowie
+max_zdrowie = bazowe_zdrowie
 zdrowie = max_zdrowie
 
 # Każde piętro ma maksymalnie tyle odwiedzonych pokoi.
