@@ -1,6 +1,6 @@
 import random
 
-
+#wszystkie rzeczy mogą być zmienione
 # ============================================================
 # SPIS TREŚCI
 # 1. USTAWIENIA GRY — linie 54–96
